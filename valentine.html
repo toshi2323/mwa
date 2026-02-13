@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Proposal</title>
+
+<!-- CUTE FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background:linear-gradient(#ffb6c1, #ff1e56);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family: "Poppins", Arial, sans-serif;
+    overflow:hidden;
+}
+
+/* FLOATING HEARTS IN BACKGROUND */
+.heart-bg{
+    position:absolute;
+    font-size:40px;
+    animation: floatHeart 6s infinite ease-in;
+}
+
+.h1{ left:10%; top:100%; animation-duration:6s; }
+.h2{ left:30%; top:100%; animation-duration:8s; }
+.h3{ left:50%; top:100%; animation-duration:7s; }
+.h4{ left:70%; top:100%; animation-duration:9s; }
+.h5{ left:85%; top:100%; animation-duration:6.5s; }
+
+@keyframes floatHeart{
+    from{ transform: translateY(0); opacity:1; }
+    to{ transform: translateY(-120vh); opacity:0; }
+}
+
+/* MAIN CARD */
+.card{
+    background:white;
+    padding:50px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 0 20px rgba(0,0,0,.3);
+    z-index:2;
+}
+
+/* Beating heart */
+.heart{
+    font-size:70px;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat{
+    0%{ transform: scale(1); }
+    50%{ transform: scale(1.2); }
+    100%{ transform: scale(1); }
+}
+
+/* Bold + Italic headings */
+h1, h2{
+    color:#d40032;
+    font-style:italic;
+    font-weight:bold;
+}
+
+/* Buttons container */
+.buttons{
+    margin-top:20px;
+}
+
+/* General button */
+.btn{
+    padding:15px 30px;
+    border:none;
+    border-radius:30px;
+    font-size:18px;
+    cursor:pointer;
+    display:inline-block;
+}
+
+/* Yes button */
+.yes{
+    background:#ff1e56;
+    color:white;
+}
+
+/* No button */
+.no{
+    background:#ccc;
+    color:black;
+}
+
+/* Hide checkboxes */
+#love, #sad, #next{
+    display:none;
+}
+
+/* === POPUPS === */
+.popup-bg{
+    position:fixed;
+    top:0; left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.6);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    visibility:hidden;
+    opacity:0;
+    transition:.4s;
+    z-index:3;
+}
+
+.popup{
+    background:#ffe6f0;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    width:450px;
+    position:relative;
+    overflow:hidden;
+}
+
+/* === MAKE LOVE LETTER CARD BIGGER & SCROLLABLE === */
+.love-popup .popup{
+    width: 650px;      
+    max-height: 80vh;  
+    overflow-y: auto;  
+    padding: 40px;     
+}
+
+/* Make love letter look nicer */
+.love-popup p{
+    text-align: justify;
+}
+
+/* FLOATING HEARTS INSIDE POPUPS */
+.popup .heart-bg{
+    font-size:25px;
+    position:absolute;
+    animation: floatHeartPopup 5s infinite linear;
+}
+
+.popup .h1p{ left:5%; top:100%; animation-duration:5s; }
+.popup .h2p{ left:25%; top:100%; animation-duration:6s; }
+.popup .h3p{ left:45%; top:100%; animation-duration:7s; }
+.popup .h4p{ left:65%; top:100%; animation-duration:5.5s; }
+.popup .h5p{ left:85%; top:100%; animation-duration:6.5s; }
+
+@keyframes floatHeartPopup{
+    from{ transform: translateY(0); opacity:1; }
+    to{ transform: translateY(-120%); opacity:0; }
+}
+
+/* Show popups */
+#love:checked ~ .love-popup{
+    visibility:visible;
+    opacity:1;
+}
+
+#sad:checked ~ .sad-popup{
+    visibility:visible;
+    opacity:1;
+}
+
+#next:checked ~ .next-popup{
+    visibility:visible;
+    opacity:1;
+}
+
+/* Buttons inside popups */
+.close, .next-btn{
+    display:inline-block;
+    margin-top:15px;
+    padding:10px 20px;
+    background:#ff1e56;
+    color:white;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+/* === BIGGER + CUTE TEXT === */
+.card p{
+    font-size: 21px;
+    line-height: 1.7;
+}
+
+.love-popup p{
+    font-size: 23px;
+    line-height: 1.8;
+}
+
+.sad-popup p{
+    font-size: 21px;
+}
+
+.next-popup p{
+    font-size: 22px;
+    line-height: 1.7;
+}
+
+/* === 6 IMAGE GRID (RECTANGULAR 16:9) === */
+.image-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:15px;
+    margin-top:15px;
+}
+
+.image-grid img{
+    width:100%;
+    aspect-ratio:16 / 9;
+    object-fit:cover;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING HEARTS -->
+<div class="heart-bg h1">❤️</div>
+<div class="heart-bg h2">💗</div>
+<div class="heart-bg h3">❤️</div>
+<div class="heart-bg h4">💖</div>
+<div class="heart-bg h5">💕</div>
+
+<!-- CHECKBOXES -->
+<input type="checkbox" id="love">
+<input type="checkbox" id="sad">
+<input type="checkbox" id="next">
+
+<!-- MAIN CARD -->
+<div class="card">
+    <div class="heart">❤️</div>
+    <h1><i><b>Hi baby:3 made this for u Happy Valentine❤️</b></i></h1>
+
+    <p><b>
+    baby i want u to feel speacial this Valentine, 
+    this is my first time and while making it my smile won't stop, im just so happy 
+    and also cant beleave na kaya ko pala gawin to HAHAHA. I can't wait for u to see 
+    this, can u click yes? :3
+    </b></p>
+
+    <div class="buttons">
+        <label for="love" class="btn yes">Yes 💖</label>
+        <label for="sad" class="btn no">No 💔</label>
+    </div>
+</div>
+
+<!-- LOVE LETTER POPUP -->
+<div class="popup-bg love-popup">
+    <div class="popup">
+
+        <div class="heart-bg h1p">❤️</div>
+        <div class="heart-bg h2p">💗</div>
+        <div class="heart-bg h3p">💖</div>
+        <div class="heart-bg h4p">💓</div>
+        <div class="heart-bg h5p">💕</div>
+
+        <h2><i><b>💌</b></i></h2>
+
+        <p><b>
+        Wahhhh!! before u click next please tyt to read this message of mine. 
+        uhhhh so ayun nga baby Happy Valentines, uhmmm sorry eto lang kinaya ko rush kasi HAHAHAHA,
+        bigla lang pumasok sa isip ko na gawan ka ng valentine web also sorry kasi sinabi ko na about
+        school to pero ang totoo is its for you baby ko mwa.
+        Tbh this is my first time making a web for someone that i love,
+        never ako naging ganto ka effort before but tadaaa eto ako now HAHAHAHA.
+        Always remember baby that i love you no matter what, also wag mo kalimutan na 
+        dito lang ako for u always ha? I will make sure na you will never feel the same 
+        way like before, now that you're here with me. Let me take care of you hmm? let us build 
+        a new memories of us let's replace those bad past, this time atin naman and di na gaya ng mga past natin.
+        Let's grow together, abutin natin dreams natin ng magkasama, and let's be stong.
+        thru highs and lows tayo right?? mahal na mahal kita Athena ko, i can't imagine my future
+        without you in it so please let's stay forever can we? sana napasaya kita dito 
+        sa simple effort ko for you, please click next :3
+        </b></p>
+
+        <label for="next" class="next-btn">Next➜</label>
+        <br>
+        <label for="love" class="close">Close</label>
+    </div>
+</div>
+
+<!-- SAD MESSAGE POPUP -->
+<div class="popup-bg sad-popup">
+    <div class="popup">
+        <h2><i><b>Tangina sakit:(</b></i></h2>
+
+        <p><b>
+        Di mo na ba ako love ha?😢
+        </b></p>
+
+        <label for="sad" class="close">Close</label>
+    </div>
+</div>
+
+<!-- NEXT LETTER -->
+<div class="popup-bg next-popup">
+    <div class="popup next-card">
+
+        <div class="heart-bg h1p">❤️</div>
+        <div class="heart-bg h2p">💗</div>
+        <div class="heart-bg h3p">💖</div>
+        <div class="heart-bg h4p">💓</div>
+        <div class="heart-bg h5p">💕</div>
+
+        <h2><i><b>Our Memories💖</b></i></h2>
+
+        <div class="image-grid">
+            <img src="ahhhhhhhhhhh.jpg" alt="Photo 1">
+            <img src="argggg.jpg" alt="Photo 2">
+            <img src="cutie.jpg" alt="Photo 3">
+            <img src="kain.jpg" alt="Photo 4">
+            <img src="kawaiiii.jpg" alt="Photo 5">
+            <img src="neww.jpg" alt="Photo 6">
+        </div>
+
+        <p><b>
+        Every moment with you is special.   
+        I’m grateful to have you in my life.💕
+        </b></p>
+
+        <label for="next" class="close">Close</label>
+    </div>
+</div>
+
+</body>
+</html>
